@@ -1,0 +1,1173 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Peer Code — Personas Öffentliche IT-Beschaffung</title>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400;1,500&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #FAFAF7;
+  --bg-card: #FFFFFF;
+  --bg-warm: #F5F3EE;
+  --text-primary: #1A1A1A;
+  --text-secondary: #6B6B6B;
+  --text-muted: #9B9B9B;
+  --accent: #E85D3A;
+  --accent-light: #FFF0EC;
+  --border: #E8E6E1;
+  --border-light: #F0EDE8;
+  --shadow-sm: 0 1px 3px rgba(0,0,0,0.04);
+  --shadow-md: 0 4px 16px rgba(0,0,0,0.06);
+  --shadow-lg: 0 8px 32px rgba(0,0,0,0.08);
+  --radius: 12px;
+  --serif: 'Newsreader', Georgia, serif;
+  --sans: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+
+  /* persona colors */
+  --thomas: #3B6B8A;
+  --sabine: #7B5EA7;
+  --ralf: #4A7A5B;
+  --claudia: #B8860B;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+  font-family: var(--sans);
+  background: var(--bg);
+  color: var(--text-primary);
+  line-height: 1.7;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* HEADER */
+.site-header {
+  border-bottom: 1px solid var(--border);
+  background: var(--bg);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  backdrop-filter: blur(12px);
+  background: rgba(250,250,247,0.92);
+}
+.header-inner {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 16px 32px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.logo {
+  font-family: var(--serif);
+  font-size: 22px;
+  font-weight: 600;
+  color: var(--text-primary);
+  letter-spacing: -0.3px;
+}
+.logo span { color: var(--accent); }
+.header-nav {
+  display: flex;
+  gap: 8px;
+}
+.header-nav button {
+  font-family: var(--sans);
+  font-size: 13px;
+  font-weight: 500;
+  padding: 8px 16px;
+  border: 1px solid var(--border);
+  background: transparent;
+  border-radius: 8px;
+  cursor: pointer;
+  color: var(--text-secondary);
+  transition: all 0.2s;
+}
+.header-nav button:hover, .header-nav button.active {
+  background: var(--text-primary);
+  color: #fff;
+  border-color: var(--text-primary);
+}
+
+/* HERO */
+.hero {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 72px 32px 48px;
+  text-align: center;
+}
+.hero-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 1.2px;
+  text-transform: uppercase;
+  color: var(--accent);
+  background: var(--accent-light);
+  padding: 6px 16px;
+  border-radius: 20px;
+  margin-bottom: 24px;
+}
+.hero h1 {
+  font-family: var(--serif);
+  font-size: clamp(36px, 5vw, 56px);
+  font-weight: 500;
+  line-height: 1.15;
+  letter-spacing: -1.5px;
+  color: var(--text-primary);
+  max-width: 800px;
+  margin: 0 auto 20px;
+}
+.hero p {
+  font-size: 17px;
+  color: var(--text-secondary);
+  max-width: 620px;
+  margin: 0 auto;
+  line-height: 1.75;
+}
+
+/* PERSONA GRID */
+.persona-grid {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 32px 32px;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 20px;
+}
+@media (max-width: 900px) { .persona-grid { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 560px) { .persona-grid { grid-template-columns: 1fr; } }
+
+.persona-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 28px 24px;
+  cursor: pointer;
+  transition: all 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  position: relative;
+  overflow: hidden;
+}
+.persona-card::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 3px;
+  background: var(--card-color);
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+.persona-card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-lg);
+  border-color: var(--card-color);
+}
+.persona-card:hover::before { opacity: 1; }
+.persona-card.active {
+  border-color: var(--card-color);
+  box-shadow: var(--shadow-md);
+}
+.persona-card.active::before { opacity: 1; }
+
+.persona-avatar {
+  width: 72px;
+  height: 72px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--serif);
+  font-size: 24px;
+  font-weight: 600;
+  color: #fff;
+  margin-bottom: 16px;
+  position: relative;
+  overflow: hidden;
+}
+.persona-avatar svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.persona-card h3 {
+  font-family: var(--serif);
+  font-size: 18px;
+  font-weight: 600;
+  margin-bottom: 2px;
+  letter-spacing: -0.3px;
+}
+.persona-card .age {
+  font-size: 13px;
+  color: var(--text-muted);
+  margin-bottom: 8px;
+}
+.persona-card .role {
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--text-secondary);
+  line-height: 1.5;
+  margin-bottom: 12px;
+}
+.persona-card .org {
+  font-size: 12px;
+  color: var(--text-muted);
+  padding-top: 12px;
+  border-top: 1px solid var(--border-light);
+}
+.persona-card .quote-preview {
+  font-family: var(--serif);
+  font-style: italic;
+  font-size: 13px;
+  color: var(--text-secondary);
+  margin-top: 12px;
+  line-height: 1.6;
+  opacity: 0.85;
+}
+
+/* DETAIL VIEW */
+.detail-section {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 32px 64px;
+}
+.detail-container {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: var(--shadow-sm);
+  display: none;
+}
+.detail-container.visible { display: block; animation: fadeSlideIn 0.4s ease; }
+
+@keyframes fadeSlideIn {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.detail-header {
+  padding: 40px 48px 32px;
+  border-bottom: 1px solid var(--border-light);
+  display: flex;
+  gap: 32px;
+  align-items: flex-start;
+}
+.detail-avatar {
+  width: 96px;
+  height: 96px;
+  border-radius: 50%;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--serif);
+  font-size: 32px;
+  font-weight: 600;
+  color: #fff;
+  position: relative;
+  overflow: hidden;
+}
+.detail-avatar svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.detail-meta h2 {
+  font-family: var(--serif);
+  font-size: 32px;
+  font-weight: 500;
+  letter-spacing: -0.8px;
+  margin-bottom: 4px;
+}
+.detail-meta .detail-role {
+  font-size: 15px;
+  color: var(--text-secondary);
+  margin-bottom: 4px;
+}
+.detail-meta .detail-org {
+  font-size: 13px;
+  color: var(--text-muted);
+}
+.detail-meta .detail-quote {
+  font-family: var(--serif);
+  font-style: italic;
+  font-size: 16px;
+  color: var(--text-secondary);
+  margin-top: 16px;
+  line-height: 1.65;
+  padding-left: 16px;
+  border-left: 3px solid var(--card-color, var(--border));
+}
+
+/* TABS */
+.detail-tabs {
+  display: flex;
+  padding: 0 48px;
+  border-bottom: 1px solid var(--border-light);
+  overflow-x: auto;
+  gap: 0;
+}
+.detail-tab {
+  font-family: var(--sans);
+  font-size: 13px;
+  font-weight: 500;
+  padding: 14px 20px;
+  border: none;
+  background: none;
+  color: var(--text-muted);
+  cursor: pointer;
+  white-space: nowrap;
+  border-bottom: 2px solid transparent;
+  transition: all 0.2s;
+  position: relative;
+  bottom: -1px;
+}
+.detail-tab:hover { color: var(--text-secondary); }
+.detail-tab.active {
+  color: var(--text-primary);
+  border-bottom-color: var(--card-color, var(--accent));
+}
+
+.detail-content {
+  padding: 36px 48px 48px;
+}
+.tab-panel { display: none; }
+.tab-panel.active { display: block; animation: fadeIn 0.3s ease; }
+
+@keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+
+.tab-panel h3 {
+  font-family: var(--serif);
+  font-size: 22px;
+  font-weight: 500;
+  letter-spacing: -0.4px;
+  margin-bottom: 16px;
+  color: var(--text-primary);
+}
+.tab-panel p {
+  font-size: 15px;
+  color: var(--text-secondary);
+  line-height: 1.8;
+  margin-bottom: 16px;
+}
+.tab-panel p:last-child { margin-bottom: 0; }
+
+/* BIAS CARDS */
+.bias-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 16px;
+  margin-top: 20px;
+}
+.bias-card {
+  background: var(--bg-warm);
+  border-radius: 10px;
+  padding: 20px;
+  border: 1px solid var(--border-light);
+}
+.bias-card .bias-name {
+  font-family: var(--sans);
+  font-size: 13px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.8px;
+  margin-bottom: 8px;
+}
+.bias-card p {
+  font-size: 14px;
+  line-height: 1.7;
+  margin-bottom: 0;
+}
+
+/* DECISION COMPASS */
+.compass-container {
+  margin-top: 24px;
+}
+.compass-row {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 16px;
+}
+.compass-label {
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--text-secondary);
+  width: 180px;
+  flex-shrink: 0;
+  text-align: right;
+}
+.compass-bar-wrapper {
+  flex: 1;
+  height: 8px;
+  background: var(--bg-warm);
+  border-radius: 4px;
+  overflow: hidden;
+  position: relative;
+}
+.compass-bar {
+  height: 100%;
+  border-radius: 4px;
+  transition: width 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  width: 0;
+}
+.compass-bar.animated { /* width set inline */ }
+.compass-value {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text-muted);
+  width: 36px;
+  flex-shrink: 0;
+}
+.compass-axis-labels {
+  display: flex;
+  justify-content: space-between;
+  margin-left: 196px;
+  margin-right: 52px;
+  margin-top: -4px;
+  margin-bottom: 20px;
+}
+.compass-axis-labels span {
+  font-size: 11px;
+  color: var(--text-muted);
+  font-weight: 500;
+}
+
+/* IT LANDSCAPE TAGS */
+.tech-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 16px;
+}
+.tech-tag {
+  font-size: 12px;
+  font-weight: 500;
+  padding: 6px 12px;
+  border-radius: 6px;
+  background: var(--bg-warm);
+  border: 1px solid var(--border-light);
+  color: var(--text-secondary);
+}
+.tech-tag.primary {
+  background: var(--accent-light);
+  color: var(--accent);
+  border-color: rgba(232,93,58,0.15);
+}
+
+/* COMPARISON TABLE */
+.comparison-section {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 32px 80px;
+}
+.comparison-section h2 {
+  font-family: var(--serif);
+  font-size: 32px;
+  font-weight: 500;
+  letter-spacing: -0.8px;
+  text-align: center;
+  margin-bottom: 12px;
+}
+.comparison-section > p {
+  text-align: center;
+  color: var(--text-secondary);
+  font-size: 15px;
+  margin-bottom: 36px;
+}
+.comparison-table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  overflow: hidden;
+}
+.comparison-table th {
+  font-family: var(--sans);
+  font-size: 12px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.8px;
+  color: var(--text-muted);
+  text-align: left;
+  padding: 16px 20px;
+  background: var(--bg-warm);
+  border-bottom: 1px solid var(--border);
+}
+.comparison-table td {
+  font-size: 14px;
+  padding: 14px 20px;
+  border-bottom: 1px solid var(--border-light);
+  color: var(--text-secondary);
+  vertical-align: top;
+}
+.comparison-table tr:last-child td { border-bottom: none; }
+.comparison-table td:first-child {
+  font-weight: 500;
+  color: var(--text-primary);
+  font-size: 13px;
+  width: 200px;
+}
+.comparison-table .dot {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  margin-right: 8px;
+  vertical-align: middle;
+}
+
+/* FOOTER */
+.site-footer {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 32px;
+  border-top: 1px solid var(--border);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.site-footer p {
+  font-size: 13px;
+  color: var(--text-muted);
+}
+.site-footer .footer-logo {
+  font-family: var(--serif);
+  font-weight: 600;
+  color: var(--text-muted);
+}
+
+/* RESPONSIVE */
+@media (max-width: 768px) {
+  .hero { padding: 48px 20px 32px; }
+  .hero h1 { font-size: 32px; }
+  .persona-grid { padding: 0 20px 20px; }
+  .detail-header { padding: 24px; flex-direction: column; gap: 16px; }
+  .detail-tabs { padding: 0 24px; }
+  .detail-content { padding: 24px; }
+  .detail-meta h2 { font-size: 24px; }
+  .compass-label { width: 120px; font-size: 12px; }
+  .compass-axis-labels { margin-left: 136px; margin-right: 52px; }
+  .comparison-section { padding: 0 20px 60px; overflow-x: auto; }
+}
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header class="site-header">
+  <div class="header-inner">
+    <div class="logo">Peer<span>Code</span></div>
+    <nav class="header-nav">
+      <button class="active" onclick="showView('personas')">Personas</button>
+      <button onclick="showView('compass')">Decision Compass</button>
+      <button onclick="showView('compare')">Vergleich</button>
+    </nav>
+  </div>
+</header>
+
+<!-- HERO -->
+<section class="hero" id="hero-personas">
+  <div class="hero-badge">
+    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+    Forschungsprojekt · April 2026
+  </div>
+  <h1>Personas der öffentlichen IT-Beschaffung</h1>
+  <p>Vier Entscheider-Profile, die institutionelle Logiken, kognitive Verzerrungen und Beschaffungsrationalitäten in der öffentlichen Verwaltung sichtbar machen.</p>
+</section>
+
+<!-- PERSONA CARDS -->
+<section class="persona-grid" id="persona-grid">
+  <!-- Cards injected by JS -->
+</section>
+
+<!-- DETAIL VIEW -->
+<section class="detail-section">
+  <div class="detail-container" id="detail-container">
+    <div class="detail-header" id="detail-header"></div>
+    <div class="detail-tabs" id="detail-tabs"></div>
+    <div class="detail-content" id="detail-content"></div>
+  </div>
+</section>
+
+<!-- COMPARISON TABLE -->
+<section class="comparison-section" id="compare-section" style="display:none;">
+  <h2>Persona-Vergleich</h2>
+  <p>Die zentralen Dimensionen der vier Entscheider-Typen im Überblick</p>
+  <div style="overflow-x: auto;">
+    <table class="comparison-table" id="comparison-table"></table>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="site-footer">
+  <p class="footer-logo">Peer<span style="color:var(--accent);">Code</span></p>
+  <p>Forschungsprojekt · Öffentliche IT-Beschaffung · 2026</p>
+</footer>
+
+<script>
+// ========== PERSONA DATA ==========
+const personas = [
+  {
+    id: 'thomas',
+    name: 'Thomas Schrader',
+    age: 47,
+    role: 'Leiter Einkauf & Infrastruktur',
+    org: 'Stadtwerke Mittelstadt GmbH',
+    orgDetail: 'Kommunaler Versorger · ca. 320 MA · Strom, Gas, Wasser, ÖPNV',
+    color: '#3B6B8A',
+    initials: 'TS',
+    quote: '„Wenn das schiefgeht, stehe ich vor dem Aufsichtsrat. Also nehme ich, was andere auch nehmen."',
+    tabs: {
+      'Beruflicher Kontext': `<h3>Beruflicher Kontext & Rolle</h3>
+        <p>Thomas Schrader ist seit elf Jahren bei den Stadtwerken Mittelstadt tätig und leitet seit 2019 den zentralen Einkauf. IT-Beschaffung ist eine von fünf Aufgabenbereichen, die er parallel bewältigt — neben Fuhrpark, Bürobedarf, technischer Infrastruktur und Dienstleistungsverträgen.</p>
+        <p>IT ist für ihn kein Selbstzweck, sondern das Rückgrat der operativen Prozesse: Netzleitstand, Kundendatenmanagement, Abrechnung. Fehler haben unmittelbare betriebliche Konsequenzen. Thomas hat keine Informatikausbildung; sein Background liegt in der Betriebswirtschaft. Technische Fachlichkeit holt er sich von einem internen IT-Team mit vier Personen und einem externen Systemintegrator, der die SAP-Landschaft betreut.</p>`,
+      'IT-Landschaft': `<h3>IT-Landschaft & Abhängigkeiten</h3>
+        <p>Die IT-Landschaft des Stadtwerks ist über zwei Jahrzehnte gewachsen. Kernstück ist ein SAP IS-U-System für Abrechnung und Marktkommunikation, das 2017 migriert wurde. Workplace läuft vollständig auf Microsoft 365 — Rollout 2022. Dazu kommen spezialisierte Branchenlösungen (SCADA, GIS, ÖPNV-Dispositionssoftware).</p>
+        <p>Die IT-Mitarbeiter sind in Teilen Azure-zertifiziert; eine fundierte Bewertung von Open-Source-Alternativen oder europäischen Cloud-Lösungen wie IONOS oder Hetzner wäre intern nicht leistbar. Thomas weiß das — es ist einer der Gründe, warum er bei Ausschreibungen bevorzugt auf bewährte Anbieter und Rahmenverträge der kommunalen Spitzenverbände setzt.</p>
+        <div class="tech-tags">
+          <span class="tech-tag primary">SAP IS-U</span>
+          <span class="tech-tag primary">Microsoft 365</span>
+          <span class="tech-tag">Azure (Teil-Zertif.)</span>
+          <span class="tech-tag">SCADA</span>
+          <span class="tech-tag">GIS</span>
+          <span class="tech-tag">ÖPNV-Disposition</span>
+        </div>`,
+      'Entscheidungslogik': `<h3>Weltanschauung & Entscheidungslogik</h3>
+        <p>Thomas denkt in Kategorien von Stabilität, Verlässlichkeit und Vertretbarkeit. Sein Leitprinzip: <em>Nichts, das den Betrieb gefährdet.</em> Innovationen interessieren ihn, sofern sie sich in bestehende Prozesse einfügen.</p>
+        <p>Er hat gelernt, dass jede IT-Entscheidung, die Schlagzeilen macht, ihn persönlich beschädigt — sei es ein Datenschutzvorfall, ein Systemausfall oder ein gescheitertes Projekt. Neue Technologien evaluiert er primär über den VKU-Verbund und den Austausch mit Beschaffungskolleginnen bei benachbarten Stadtwerken. Was die Stadtwerke München oder Hannover einsetzen, gilt als impliziter Qualitätsausweis. Dieser mimetische Isomorphismus ist für ihn kein bewusstes Kalkül, sondern gelebte Praxis.</p>`,
+      'Kognitive Verzerrungen': `<h3>Kognitive Verzerrungen</h3>
+        <div class="bias-grid">
+          <div class="bias-card"><div class="bias-name" style="color:var(--thomas)">Status-quo-Bias</div><p>Bestehendes wird als sicherer wahrgenommen, auch wenn es teurer ist.</p></div>
+          <div class="bias-card"><div class="bias-name" style="color:var(--thomas)">Sunk-Cost-Fallacy</div><p>„Wir haben so viel in SAP investiert, das können wir nicht aufgeben."</p></div>
+          <div class="bias-card"><div class="bias-name" style="color:var(--thomas)">Availability Heuristic</div><p>Negative Berichte über gescheiterte Linux-Migrationen sind präsent; positive Beispiele europäischer Cloud-Lösungen nicht.</p></div>
+          <div class="bias-card"><div class="bias-name" style="color:var(--thomas)">Oversubscribing</div><p>Microsoft 365 Business Premium mit allen Features lizenziert, obwohl 60% der Funktionen ungenutzt bleiben.</p></div>
+        </div>`,
+      'Information & Ambition': `<h3>Informationskonsum & Ambitionen</h3>
+        <p>Thomas liest unregelmäßig Heise Online und den VKU-Newsletter. Beschaffungsentscheidungen bereitet er über Angebote vor, nicht über eigene Marktrecherchen. Externe Berater des Systemintegrators sind seine primären Informationsquellen bei technischen Fragen — ein strukturelles Problem, das er selbst gelegentlich reflektiert, ohne es zu ändern.</p>
+        <p>Seine persönliche Ambition: das Stadtwerk gut durch die Digitalisierung der Energiewende führen, ohne einen großen IT-Fehler zu verantworten. Digitale Souveränität ist für ihn ein Begriff aus politischen Debatten, nicht aus seinem Alltag. Wenn er ihn hört, nickt er — und kauft trotzdem Azure.</p>`
+    },
+    compass: {
+      'Risikoaversion': 85,
+      'Compliance-Fokus': 55,
+      'Mimetischer Isomorphismus': 90,
+      'Skills-Lock-In': 80,
+      'Souveränitätsbewusstsein': 20,
+      'Strategische Weitsicht': 30,
+      'Oversubscribing-Tendenz': 75,
+      'Bricolage-Bereitschaft': 15
+    }
+  },
+  {
+    id: 'sabine',
+    name: 'Sabine Kaufmann',
+    age: 41,
+    role: 'Leiterin Beschaffung & IT-Governance',
+    org: 'BKK Bundesgesund',
+    orgDetail: 'Große GKV · ca. 3,2 Mio. Versicherte · 1.800 MA',
+    color: '#7B5EA7',
+    initials: 'SK',
+    quote: '„Wir sind nicht gegen europäische Lösungen. Aber ich kann dem Vorstand keinen Anbieter empfehlen, den ich nicht vor dem Datenschutzbeauftragten verteidigen kann."',
+    tabs: {
+      'Beruflicher Kontext': `<h3>Beruflicher Kontext & Rolle</h3>
+        <p>Sabine Kaufmann leitet seit 2020 die Beschaffungsabteilung einer der größten bundesweit tätigen Betriebskrankenkassen. Ihr Team umfasst sieben Personen; IT-Beschaffung ist ihr strategischer Kernbereich. Sie sitzt an der Schnittstelle zwischen Recht, Datenschutz, IT-Abteilung und Vorstand.</p>
+        <p>Sabine hat Wirtschaftsrecht studiert und einen Master in Gesundheitsmanagement abgeschlossen. Sie versteht die technischen Grundzüge, ist aber keine Informatikerin. Die eigentliche technische Bewertung delegiert sie an den IT-Leiter; ihre Stärke liegt im Prozess- und Compliance-Management.</p>`,
+      'IT-Landschaft': `<h3>IT-Landschaft & Regulatorischer Rahmen</h3>
+        <p>Die Kasse betreibt eine hybride IT-Landschaft. Kernsysteme (Versichertenverwaltung, Leistungsabrechnung) laufen auf einer hochspezialisierten Branchensoftware — marktbeherrschend, kaum ersetzbar, seit 15 Jahren im Einsatz.</p>
+        <p>Der Workplace ist auf Microsoft 365 umgestellt; eine interne Klassifizierungsdebatte darüber, welche Daten in die Cloud dürfen, läuft seit zwei Jahren ohne Ergebnis. § 393 SGB V schreibt vor, dass Sozialdaten ausschließlich in deutschen Rechenzentren unter deutschem Recht verarbeitet werden dürfen — ein Hindernis für Hyperscaler, das durch vertragliche Konstruktionen und Datensegmentierung teilweise umgangen wird.</p>
+        <div class="tech-tags">
+          <span class="tech-tag primary">Branchensoftware GKV</span>
+          <span class="tech-tag primary">Microsoft 365</span>
+          <span class="tech-tag">§ 393 SGB V</span>
+          <span class="tech-tag">ePA-Integration</span>
+          <span class="tech-tag">TI-Messenger</span>
+          <span class="tech-tag">DiGA-Abrechnung</span>
+        </div>`,
+      'Entscheidungslogik': `<h3>Weltanschauung & Entscheidungslogik</h3>
+        <p>Sabines Primärmotivation ist Compliance-Sicherheit. Ihr institutionelles Umfeld bestraft Fehler asymmetrisch: Ein Datenschutzverstoß bei Gesundheitsdaten ist nicht nur ein Reputationsproblem, sondern ein Bußgeld- und Haftungsrisiko. Gleichzeitig steht sie unter Digitalisierungsdruck — ePA-Integration, TI-Messenger, DiGA-Abrechnung.</p>
+        <p>Sie navigiert zwischen diesen Polen durch ein Prinzip, das man als <em>Compliance Theater</em> bezeichnen könnte: Wenn alle Verfahren eingehalten wurden, ist die Entscheidung vertretbar — unabhängig davon, ob sie im systemischen Sinne optimal war. Europäische Alternativen interessieren sie, sobald sie BSI-Zertifizierungen, Musterverträge und klare Referenzkunden vorweisen können.</p>`,
+      'Kognitive Verzerrungen': `<h3>Kognitive Verzerrungen</h3>
+        <div class="bias-grid">
+          <div class="bias-card"><div class="bias-name" style="color:var(--sabine)">Confirmation Bias</div><p>Gutachten, die Microsoft-Lösungen unter § 393 SGB V für zulässig erklären, werden bereitwillig adoptiert; restriktivere Interpretationen bleiben im Archiv.</p></div>
+          <div class="bias-card"><div class="bias-name" style="color:var(--sabine)">Authority Bias</div><p>Empfehlungen des GKV-Spitzenverbands und des BSI haben praktisch Veto-Charakter. Anbieter außerhalb des BSI-Grundschutz-Katalogs gelangen nicht in die engere Auswahl.</p></div>
+          <div class="bias-card"><div class="bias-name" style="color:var(--sabine)">Bricolage-Blindheit</div><p>Der höhere Customization-Bedarf europäischer Alternativen wird wahrgenommen, aber nicht systematisch mit dem Langzeit-Lock-in-Risiko verglichen.</p></div>
+        </div>`,
+      'Information & Ambition': `<h3>Informationskonsum & Ambitionen</h3>
+        <p>Sabine liest regelmäßig BSI-Veröffentlichungen, Mitteilungen des GKV-Spitzenverbands und „KU Gesundheitsmanagement". Sie besucht jährlich die conhIT/DMEA in Berlin und tauscht sich im Netzwerk anderer GKV-Beschaffungsverantwortlichen aus. LinkedIn nutzt sie aktiv.</p>
+        <p>Ihr Karriereziel ist ein Vorstandsressort im Gesundheitswesen oder eine Rolle in der Kassenpolitik. Datensouveränität ist ihr wichtig — als genuiner Wert. Aber die operativen Constraints zwingen sie regelmäßig dazu, das Ideal dem Machbaren zu opfern.</p>`
+    },
+    compass: {
+      'Risikoaversion': 75,
+      'Compliance-Fokus': 95,
+      'Mimetischer Isomorphismus': 70,
+      'Skills-Lock-In': 55,
+      'Souveränitätsbewusstsein': 55,
+      'Strategische Weitsicht': 50,
+      'Oversubscribing-Tendenz': 40,
+      'Bricolage-Bereitschaft': 25
+    }
+  },
+  {
+    id: 'ralf',
+    name: 'Ralf Berger',
+    age: 53,
+    role: 'Leiter IT-Abteilung mit Beschaffungsverantwortung',
+    org: 'Bundesanstalt für Regulierung (BfR)',
+    orgDetail: 'Mittelgroße Bundesbehörde · ca. 1.500 MA · Ministerialressort',
+    color: '#4A7A5B',
+    initials: 'RB',
+    quote: '„Ich kaufe nicht Microsoft, weil ich begeistert bin. Ich kaufe Microsoft, weil mir niemand sagen kann, was er gemacht hätte, wenn es schiefgegangen wäre."',
+    tabs: {
+      'Beruflicher Kontext': `<h3>Beruflicher Kontext & Rolle</h3>
+        <p>Ralf Berger ist Beamter im höheren Dienst (A15) und leitet seit 2016 die IT-Abteilung einer Bundesbehörde. Er ist kein klassischer CIO — der Titel existiert in seiner Behörde nicht — aber faktisch die höchste IT-Entscheidungsinstanz unterhalb der Behördenleitung.</p>
+        <p>Sein Team umfasst zwölf Personen; drei davon Azure-zertifiziert, einer SAP-zertifiziert. Ralf ist Informatiker mit Verwaltungsmaster, hat drei Behörden und zwei größere ERP-Einführungen erlebt. Er kennt das Vergaberecht aus der Praxis: UfAB, EVB-IT, VOL/A, die Leistungsbeschreibung als Instrument der Vorentscheidung.</p>`,
+      'IT-Landschaft': `<h3>IT-Landschaft & Institutioneller Rahmen</h3>
+        <p>Klassisch gewachsene IT: Windows-Server-Infrastruktur (on-premise, teilweise virtualisiert), SAP HCM für Personalwesen, ein Eigenentwicklungs-Fachverfahren aus den 2000ern sowie Microsoft 365 seit 2023. Ein Azure-Pilot für zwei Fachanwendungen läuft seit 18 Monaten.</p>
+        <p>Ralf ist skeptisch gegenüber dem Tempo der Zentralisierung: BIT und das IT-Konsolidierungsprogramm des Bundes verschieben Zuständigkeiten ohne klare Kompetenzgrenzen. GAIA-X hält er für „eine gute Idee mit unklarer Umsetzung". ZenDiS-Projekte verfolgt er mit Interesse, aber ohne operative Konsequenzen.</p>
+        <div class="tech-tags">
+          <span class="tech-tag primary">Microsoft 365</span>
+          <span class="tech-tag primary">SAP HCM</span>
+          <span class="tech-tag">Azure-Pilot</span>
+          <span class="tech-tag">Windows on-prem</span>
+          <span class="tech-tag">EVB-IT</span>
+          <span class="tech-tag">Eigenentwicklung</span>
+        </div>`,
+      'Entscheidungslogik': `<h3>Weltanschauung & Entscheidungslogik</h3>
+        <p>Ralfs höchstes Gut ist <em>Verfahrenssicherheit</em>. Eine Beschaffungsentscheidung ist dann gut, wenn sie auditfest ist — wenn der Bundesrechnungshof, das Ministerium oder ein Verwaltungsgericht die Dokumentation prüfen und keine Beanstandung erheben können.</p>
+        <p>Das schränkt seinen Entscheidungsspielraum strukturell ein: Anbieter, die keine EVB-IT-konformen Musterverträge anbieten, nicht BSI-grundschutz-kompatibel sind, keine Referenzkunden aus der Bundesverwaltung vorweisen können, fallen aus dem Raster — nicht durch aktiven Ausschluss, sondern weil die Verfahrensstufen sie aussortieren. Er empfindet das nicht als Problem, sondern als Funktion des Systems.</p>`,
+      'Kognitive Verzerrungen': `<h3>Kognitive Verzerrungen</h3>
+        <div class="bias-grid">
+          <div class="bias-card"><div class="bias-name" style="color:var(--ralf)">Prozeduraler Selbstschutz</div><p>Entscheidungen werden nicht nach systemischer Qualität, sondern nach Verteidigbarkeit getroffen.</p></div>
+          <div class="bias-card"><div class="bias-name" style="color:var(--ralf)">Status-quo-Bias</div><p>„Was hat die BVA gemacht? Die haben Azure genommen."</p></div>
+          <div class="bias-card"><div class="bias-name" style="color:var(--ralf)">Authority Bias</div><p>BSI-Empfehlungen haben quasi-normativen Status. Der IT-Planungsrat und Rahmenverträge kanalisieren Entscheidungen systematisch.</p></div>
+          <div class="bias-card"><div class="bias-name" style="color:var(--ralf)">Skills-Lock-In</div><p>Sein Team kann Azure betreiben; eine ernsthafte Evaluation von OpenStack oder Nextcloud-Enterprise wäre personell nicht leistbar.</p></div>
+        </div>`,
+      'Information & Ambition': `<h3>Informationskonsum & Ambitionen</h3>
+        <p>Ralf liest Heise, BSI-Cyber-Sicherheitsberichte und IT-Konsolidierungsberichte des BMI. Er nimmt am IT-Planungsrat auf Arbeitsebene teil. Fachmessen besucht er selten, weil die Ressourcen fehlen.</p>
+        <p>Seine Karriereambitionen sind begrenzt — er denkt an die nächsten vier Jahre bis zur Pensionierung und möchte zwei Digitalisierungsprojekte abschließen. Digitale Souveränität hält er für politisch wichtig und operativ nachrangig. Was nicht im EVB-IT-Katalog steht, existiert für ihn nicht.</p>`
+    },
+    compass: {
+      'Risikoaversion': 90,
+      'Compliance-Fokus': 90,
+      'Mimetischer Isomorphismus': 85,
+      'Skills-Lock-In': 90,
+      'Souveränitätsbewusstsein': 35,
+      'Strategische Weitsicht': 25,
+      'Oversubscribing-Tendenz': 50,
+      'Bricolage-Bereitschaft': 10
+    }
+  },
+  {
+    id: 'claudia',
+    name: 'Dr. Claudia Wirth',
+    age: 56,
+    role: 'Abteilungsleiterin Digitalisierung & Strategische IT',
+    org: 'Landesministerium NW',
+    orgDetail: 'Bundesland · Endentscheidungsbefugnis IT-Vorhaben > 500.000 €',
+    color: '#B8860B',
+    initials: 'CW',
+    quote: '„Ich bin nicht naiv. Ich weiß, dass wir da Abhängigkeiten aufbauen. Aber zeigen Sie mir eine öffentliche Verwaltung vergleichbarer Größe, die das anders macht — und erfolgreich ist."',
+    tabs: {
+      'Beruflicher Kontext': `<h3>Beruflicher Kontext & Rolle</h3>
+        <p>Dr. Claudia Wirth ist promovierte Volkswirtin mit 25 Jahren öffentlicher Verwaltungslaufbahn — Bundesministerium, Landesrechnungshof, kurzes Intermezzo in einer Unternehmensberatung. Seit 2021 leitet sie die neugeschaffene Abteilung „Digitalisierung & Strategische IT" eines Landesministeriums.</p>
+        <p>Sie ist die ranghöchste Person, die IT-Beschaffungsvorhaben ab 500.000 Euro vor dem Kabinettsreferat freigibt. Ihr Büro liegt drei Türen vom Staatssekretär entfernt. Claudia hat kein technisches Grundstudium; ihre Stärken sind strategische Kohärenz, politisches Framing und Stakeholder-Management. Für technische Due Diligence vertraut sie ihrem Referatsleiter und den Beratern zweier Big-4-Firmen.</p>`,
+      'IT-Landschaft': `<h3>IT-Landschaft & Strategischer Kontext</h3>
+        <p>Claudia verantwortet keine konkrete IT-Infrastruktur — sie verantwortet die Strategie. Das Landesministerium treibt drei Großvorhaben: Konsolidierung der Fachverfahren auf eine Azure-basierte Landesplattform, Einführung eines KI-gestützten DMS sowie Migration des Workplace auf Microsoft 365 GCC High.</p>
+        <p>Alle drei Projekte wurden durch externe Berater konzipiert; die Leistungsbeschreibungen lagen fertig vor, als das Vergabeverfahren eröffnet wurde. Claudia nennt das „vorgelagerte Marktdialog-Phase" und hält es für legitim. Dass faktisch Entscheidungen präjudiziert werden, ist ihr bewusst, aber nicht handlungsleitend.</p>
+        <div class="tech-tags">
+          <span class="tech-tag primary">Azure-Landesplattform</span>
+          <span class="tech-tag primary">M365 GCC High</span>
+          <span class="tech-tag">KI-DMS</span>
+          <span class="tech-tag">Big-4-Beratung</span>
+          <span class="tech-tag">Gartner-Reports</span>
+        </div>`,
+      'Entscheidungslogik': `<h3>Weltanschauung & Entscheidungslogik</h3>
+        <p>Claudias primäre Handlungslogik ist <em>politische Accountability</em>. Eine gescheiterte IT-Beschaffung in einem Landesministerium ist nicht nur ein Verwaltungsproblem — sie kann in den Ausschuss, in die Zeitung, zum Rechnungshof.</p>
+        <p>Sie bevorzugt Anbieter, die der Gartner-Magic-Quadrant-Leader-Position entsprechen, weil sie bei einer Anfrage begründen kann, dass sie den Marktstandard gewählt hat. Europäische Alternativen kommen in ihre Abwägung nur mit ausreichend Referenzkunden in vergleichbaren Verwaltungen. Die Annahme, dass globale Hyperscaler-Infrastruktur für die Anforderungen des Landes tatsächlich notwendig ist, wurde in keinem der drei Vorhaben geprüft — sie war schlicht vorausgesetzt.</p>`,
+      'Kognitive Verzerrungen': `<h3>Kognitive Verzerrungen</h3>
+        <div class="bias-grid">
+          <div class="bias-card"><div class="bias-name" style="color:var(--claudia)">Authority Heuristic</div><p>Gartner, Big-4-Gutachten und Peer-Bundesländer-Benchmarks werden als Entscheidungsbasis akzeptiert, ohne methodische Prüfung.</p></div>
+          <div class="bias-card"><div class="bias-name" style="color:var(--claudia)">Bandwagon-Effekt</div><p>„Bayern, NRW und BW setzen alle auf Microsoft — warum sollten wir das nicht?"</p></div>
+          <div class="bias-card"><div class="bias-name" style="color:var(--claudia)">Overconfidence</div><p>Vertrauen in TCO-Analysen, die von Anbietern oder Beratern mit Anbieterbindung erstellt wurden.</p></div>
+          <div class="bias-card"><div class="bias-name" style="color:var(--claudia)">Souveränitätslücke</div><p>Digitale Souveränität ist rhetorisches Narrativ, das operative Beschaffungsentscheidungen nicht beeinflusst. Die Lücke zwischen Rede und Handlung ist hier am größten.</p></div>
+        </div>`,
+      'Information & Ambition': `<h3>Informationskonsum & Ambitionen</h3>
+        <p>Claudia liest Handelsblatt, FAZ und Spiegel-Netzwelt. Sie erhält Briefings von Referenten und monatliche Marktreports zweier Beratungshäuser. Den Bitkom-Jahreskongress und den Digital-Gipfel der Bundesregierung besucht sie regelmäßig. LinkedIn ist ihr wichtigstes berufliches Netzwerkinstrument.</p>
+        <p>Ihre mittelfristige Ambition ist eine politische Berufung: Staatssekretärin oder Vorstandsmandat. IT gilt als Vehikel zum Nachweis von Modernisierungskompetenz — nicht als inhaltliches Kerninteresse. Ein IT-Skandal würde diese Ambition vernichten. Deshalb wählt sie, was sie verteidigen kann.</p>`
+    },
+    compass: {
+      'Risikoaversion': 80,
+      'Compliance-Fokus': 60,
+      'Mimetischer Isomorphismus': 95,
+      'Skills-Lock-In': 40,
+      'Souveränitätsbewusstsein': 25,
+      'Strategische Weitsicht': 45,
+      'Oversubscribing-Tendenz': 70,
+      'Bricolage-Bereitschaft': 10
+    }
+  }
+];
+
+// ========== SVG AVATAR GENERATOR ==========
+function createAvatarSVG(persona, size) {
+  const c = persona.color;
+  const hslMatch = hexToHSL(c);
+  return `<svg viewBox="0 0 ${size} ${size}" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <linearGradient id="bg-${persona.id}" x1="0%" y1="0%" x2="100%" y2="100%">
+        <stop offset="0%" style="stop-color:${c};stop-opacity:1"/>
+        <stop offset="100%" style="stop-color:${adjustColor(c, -30)};stop-opacity:1"/>
+      </linearGradient>
+      <linearGradient id="shine-${persona.id}" x1="0%" y1="0%" x2="0%" y2="100%">
+        <stop offset="0%" style="stop-color:rgba(255,255,255,0.15)"/>
+        <stop offset="100%" style="stop-color:rgba(255,255,255,0)"/>
+      </linearGradient>
+    </defs>
+    <circle cx="${size/2}" cy="${size/2}" r="${size/2}" fill="url(#bg-${persona.id})"/>
+    <circle cx="${size/2}" cy="${size/2}" r="${size/2}" fill="url(#shine-${persona.id})"/>
+    <text x="${size/2}" y="${size/2}" text-anchor="middle" dominant-baseline="central"
+          font-family="'Newsreader', Georgia, serif" font-size="${size*0.36}" font-weight="600" fill="white" opacity="0.95">
+      ${persona.initials}
+    </text>
+  </svg>`;
+}
+
+function adjustColor(hex, amount) {
+  const num = parseInt(hex.replace('#',''), 16);
+  const r = Math.max(0, Math.min(255, (num >> 16) + amount));
+  const g = Math.max(0, Math.min(255, ((num >> 8) & 0x00FF) + amount));
+  const b = Math.max(0, Math.min(255, (num & 0x0000FF) + amount));
+  return '#' + (0x1000000 + r * 0x10000 + g * 0x100 + b).toString(16).slice(1);
+}
+
+function hexToHSL(hex) { return hex; } // placeholder
+
+// ========== RENDER PERSONA CARDS ==========
+function renderCards() {
+  const grid = document.getElementById('persona-grid');
+  grid.innerHTML = personas.map(p => `
+    <div class="persona-card" data-id="${p.id}" style="--card-color: ${p.color}" onclick="selectPersona('${p.id}')">
+      <div class="persona-avatar" style="background: ${p.color}">
+        ${createAvatarSVG(p, 72)}
+      </div>
+      <h3>${p.name}</h3>
+      <div class="age">${p.age} Jahre</div>
+      <div class="role">${p.role}</div>
+      <div class="org">${p.orgDetail}</div>
+      <div class="quote-preview">${p.quote.substring(0, 80)}…</div>
+    </div>
+  `).join('');
+}
+
+// ========== SELECT PERSONA ==========
+let activePersona = null;
+
+function selectPersona(id) {
+  const p = personas.find(x => x.id === id);
+  if (!p) return;
+  activePersona = p;
+
+  // highlight card
+  document.querySelectorAll('.persona-card').forEach(c => c.classList.remove('active'));
+  document.querySelector(`.persona-card[data-id="${id}"]`)?.classList.add('active');
+
+  // render detail
+  const container = document.getElementById('detail-container');
+  container.style.setProperty('--card-color', p.color);
+  container.className = 'detail-container visible';
+
+  // header
+  document.getElementById('detail-header').innerHTML = `
+    <div class="detail-avatar" style="background: ${p.color}">
+      ${createAvatarSVG(p, 96)}
+    </div>
+    <div class="detail-meta">
+      <h2>${p.name}</h2>
+      <div class="detail-role">${p.role}</div>
+      <div class="detail-org">${p.org} · ${p.orgDetail}</div>
+      <div class="detail-quote" style="border-left-color: ${p.color}">${p.quote}</div>
+    </div>
+  `;
+
+  // tabs
+  const tabNames = Object.keys(p.tabs);
+  document.getElementById('detail-tabs').innerHTML = tabNames.map((t, i) =>
+    `<button class="detail-tab ${i===0?'active':''}" onclick="switchTab('${p.id}', ${i})">${t}</button>`
+  ).join('');
+
+  // content
+  document.getElementById('detail-content').innerHTML = tabNames.map((t, i) =>
+    `<div class="tab-panel ${i===0?'active':''}" data-tab="${i}">${p.tabs[t]}</div>`
+  ).join('');
+
+  // scroll
+  container.scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+
+function switchTab(personaId, index) {
+  document.querySelectorAll('.detail-tab').forEach((t, i) => t.classList.toggle('active', i === index));
+  document.querySelectorAll('.tab-panel').forEach((p, i) => p.classList.toggle('active', i === index));
+}
+
+// ========== VIEW SWITCHING ==========
+function showView(view) {
+  document.querySelectorAll('.header-nav button').forEach((b, i) => {
+    b.classList.toggle('active',
+      (view === 'personas' && i === 0) ||
+      (view === 'compass' && i === 1) ||
+      (view === 'compare' && i === 2)
+    );
+  });
+
+  const heroEl = document.getElementById('hero-personas');
+  const gridEl = document.getElementById('persona-grid');
+  const detailEl = document.getElementById('detail-container');
+  const compareEl = document.getElementById('compare-section');
+
+  if (view === 'personas') {
+    heroEl.style.display = '';
+    gridEl.style.display = '';
+    detailEl.style.display = '';
+    compareEl.style.display = 'none';
+  } else if (view === 'compass') {
+    heroEl.style.display = 'none';
+    gridEl.style.display = 'none';
+    detailEl.style.display = 'none';
+    compareEl.style.display = 'none';
+    renderCompass();
+  } else if (view === 'compare') {
+    heroEl.style.display = 'none';
+    gridEl.style.display = 'none';
+    detailEl.style.display = 'none';
+    compareEl.style.display = '';
+    renderComparison();
+  }
+}
+
+// ========== DECISION COMPASS — RADAR CHART ==========
+function renderCompass() {
+  const container = document.getElementById('detail-container');
+  container.style.removeProperty('--card-color');
+  container.className = 'detail-container visible';
+
+  document.getElementById('detail-header').innerHTML = `
+    <div style="flex:1;">
+      <h2 style="font-family: var(--serif); font-size: 28px; font-weight: 500; letter-spacing: -0.5px; margin-bottom: 8px;">Decision Compass</h2>
+      <p style="font-size: 15px; color: var(--text-secondary); line-height: 1.7;">
+        Vergleich der vier Personas entlang der zentralen Forschungshypothesen. Die Werte bilden Tendenzen ab,
+        wie sie sich aus den Persona-Profilen ableiten lassen — keine empirischen Messwerte, sondern analytische Einschätzungen.
+      </p>
+    </div>
+  `;
+
+  document.getElementById('detail-tabs').innerHTML = '';
+
+  const dims = Object.keys(personas[0].compass);
+  const n = dims.length;
+  const cx = 300, cy = 300, maxR = 220;
+  const levels = [20, 40, 60, 80, 100];
+
+  // Angle helper: start at top (-90°), go clockwise
+  const angle = (i) => (Math.PI * 2 * i / n) - Math.PI / 2;
+  const px = (i, r) => cx + r * Math.cos(angle(i));
+  const py = (i, r) => cy + r * Math.sin(angle(i));
+
+  // Build SVG
+  let svg = `<svg viewBox="0 0 600 600" xmlns="http://www.w3.org/2000/svg" style="width:100%;max-width:600px;display:block;margin:0 auto;">`;
+  svg += `<defs>`;
+  personas.forEach(p => {
+    svg += `<linearGradient id="grad-${p.id}" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="${p.color}" stop-opacity="0.25"/>
+      <stop offset="100%" stop-color="${p.color}" stop-opacity="0.08"/>
+    </linearGradient>`;
+  });
+  svg += `</defs>`;
+
+  // Grid rings
+  levels.forEach(lv => {
+    const r = maxR * lv / 100;
+    let pts = [];
+    for (let i = 0; i < n; i++) pts.push(`${px(i,r)},${py(i,r)}`);
+    svg += `<polygon points="${pts.join(' ')}" fill="none" stroke="#E8E6E1" stroke-width="${lv===100?1.5:0.8}" stroke-dasharray="${lv===100?'0':'3,3'}"/>`;
+    // level label
+    if (lv < 100) {
+      svg += `<text x="${cx+4}" y="${cy - r + 12}" font-family="Inter,sans-serif" font-size="9" fill="#BCBCBC">${lv}</text>`;
+    }
+  });
+
+  // Axis spokes
+  for (let i = 0; i < n; i++) {
+    svg += `<line x1="${cx}" y1="${cy}" x2="${px(i,maxR)}" y2="${py(i,maxR)}" stroke="#E8E6E1" stroke-width="0.8"/>`;
+  }
+
+  // Axis labels
+  for (let i = 0; i < n; i++) {
+    const lx = px(i, maxR + 28);
+    const ly = py(i, maxR + 28);
+    const a = angle(i);
+    let anchor = 'middle';
+    if (Math.cos(a) > 0.3) anchor = 'start';
+    else if (Math.cos(a) < -0.3) anchor = 'end';
+    // Split long labels
+    const words = dims[i].split('-');
+    const label = dims[i].length > 16 ? dims[i].replace('-', '-\n') : dims[i];
+    svg += `<text x="${lx}" y="${ly}" text-anchor="${anchor}" dominant-baseline="central" font-family="Inter,sans-serif" font-size="11" font-weight="500" fill="#6B6B6B">`;
+    if (dims[i].length > 18) {
+      const mid = dims[i].lastIndexOf(' ', Math.floor(dims[i].length / 2));
+      if (mid > 0) {
+        svg += `<tspan x="${lx}" dy="-6">${dims[i].substring(0, mid)}</tspan>`;
+        svg += `<tspan x="${lx}" dy="14">${dims[i].substring(mid+1)}</tspan>`;
+      } else {
+        svg += dims[i];
+      }
+    } else {
+      svg += dims[i];
+    }
+    svg += `</text>`;
+  }
+
+  // Data polygons — draw in reverse so first persona is on top
+  const visiblePersonas = [...personas];
+  // Draw areas (back to front)
+  for (let pi = visiblePersonas.length - 1; pi >= 0; pi--) {
+    const p = visiblePersonas[pi];
+    let pts = [];
+    for (let i = 0; i < n; i++) {
+      const val = p.compass[dims[i]];
+      const r = maxR * val / 100;
+      pts.push(`${px(i,r)},${py(i,r)}`);
+    }
+    svg += `<polygon class="radar-area" data-persona="${p.id}" points="${pts.join(' ')}" fill="url(#grad-${p.id})" stroke="${p.color}" stroke-width="2" stroke-linejoin="round" opacity="0.85" style="cursor:pointer;transition:opacity 0.3s;"/>`;
+  }
+
+  // Data points with tooltips
+  personas.forEach(p => {
+    for (let i = 0; i < n; i++) {
+      const val = p.compass[dims[i]];
+      const r = maxR * val / 100;
+      const x = px(i,r), y = py(i,r);
+      svg += `<circle class="radar-dot" data-persona="${p.id}" cx="${x}" cy="${y}" r="4" fill="${p.color}" stroke="#fff" stroke-width="2" style="cursor:pointer;transition:r 0.2s,opacity 0.3s;">
+        <title>${p.name} — ${dims[i]}: ${val}%</title>
+      </circle>`;
+    }
+  });
+
+  svg += `</svg>`;
+
+  // Legend with toggle buttons
+  let legend = `<div style="display:flex;gap:12px;flex-wrap:wrap;justify-content:center;margin-top:24px;">`;
+  personas.forEach(p => {
+    legend += `<button class="radar-legend-btn active" data-persona="${p.id}" onclick="toggleRadarPersona('${p.id}', this)" style="
+      display:flex;align-items:center;gap:8px;padding:8px 16px;border-radius:8px;border:1.5px solid ${p.color};
+      background:${p.color}12;font-family:var(--sans);font-size:13px;font-weight:500;color:${p.color};cursor:pointer;transition:all 0.25s;">
+      <span style="width:10px;height:10px;border-radius:50%;background:${p.color};display:inline-block;transition:opacity 0.25s;"></span>
+      ${p.name}
+    </button>`;
+  });
+  legend += `</div>`;
+
+  // Value table below chart
+  let table = `<div style="margin-top:36px;overflow-x:auto;">
+    <table style="width:100%;border-collapse:separate;border-spacing:0;font-size:13px;">
+    <thead><tr>
+      <th style="text-align:left;padding:10px 14px;font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:0.8px;color:var(--text-muted);border-bottom:2px solid var(--border);">Dimension</th>`;
+  personas.forEach(p => {
+    table += `<th style="text-align:center;padding:10px 14px;font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:0.8px;color:${p.color};border-bottom:2px solid var(--border);">${p.name.split(' ')[0]}</th>`;
+  });
+  table += `</tr></thead><tbody>`;
+  dims.forEach((d, di) => {
+    const bgColor = di % 2 === 0 ? 'transparent' : 'var(--bg-warm)';
+    table += `<tr style="background:${bgColor}"><td style="padding:10px 14px;font-weight:500;color:var(--text-primary);">${d}</td>`;
+    // find max in this row for highlighting
+    const vals = personas.map(p => p.compass[d]);
+    const maxVal = Math.max(...vals);
+    personas.forEach(p => {
+      const v = p.compass[d];
+      const isMax = v === maxVal;
+      table += `<td style="text-align:center;padding:10px 14px;color:${isMax ? p.color : 'var(--text-secondary)'};font-weight:${isMax ? '700' : '400'};">${v}%</td>`;
+    });
+    table += `</tr>`;
+  });
+  table += `</tbody></table></div>`;
+
+  document.getElementById('detail-content').innerHTML = `
+    <div style="padding: 36px 48px 48px;">
+      <div style="position:relative;">${svg}</div>
+      ${legend}
+      ${table}
+    </div>`;
+
+  container.scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+
+// Toggle persona visibility on radar
+function toggleRadarPersona(id, btn) {
+  const isActive = btn.classList.contains('active');
+  btn.classList.toggle('active');
+
+  if (isActive) {
+    btn.style.opacity = '0.35';
+    btn.style.background = 'transparent';
+  } else {
+    btn.style.opacity = '1';
+    btn.style.background = personas.find(p=>p.id===id).color + '12';
+  }
+
+  document.querySelectorAll(`.radar-area[data-persona="${id}"]`).forEach(el => {
+    el.style.opacity = isActive ? '0.05' : '0.85';
+    el.style.strokeWidth = isActive ? '0.5' : '2';
+  });
+  document.querySelectorAll(`.radar-dot[data-persona="${id}"]`).forEach(el => {
+    el.style.opacity = isActive ? '0.1' : '1';
+    el.setAttribute('r', isActive ? '2' : '4');
+  });
+}
+
+// ========== COMPARISON TABLE ==========
+function renderComparison() {
+  const dims = [
+    { label: 'Institution', key: 'org' },
+    { label: 'Organisationstyp', key: 'orgDetail' },
+    { label: 'Primäre Entscheidungslogik', values: ['Stabilität & Vertretbarkeit', 'Compliance-Sicherheit', 'Verfahrenssicherheit', 'Politische Accountability'] },
+    { label: 'Dominante Verzerrung', values: ['Status-quo-Bias, Sunk-Cost', 'Confirmation Bias, Authority Bias', 'Prozeduraler Selbstschutz', 'Authority Heuristic, Bandwagon'] },
+    { label: 'Skills-Lock-In', values: ['Hoch (4 IT-MA, Azure-zertif.)', 'Mittel (IT-Leiter delegiert)', 'Sehr hoch (Team = Azure)', 'Gering (delegiert an Big 4)'] },
+    { label: 'Souveränitätsbezug', values: ['Rhetorisch, nicht handlungsleitend', 'Genuiner Wert, operativ eingeschränkt', 'Politisch wichtig, operativ nachrangig', 'Rhetorisches Narrativ'] },
+    { label: 'Informationsquellen', values: ['VKU, Heise, Systemintegrator', 'BSI, GKV-SV, DMEA, LinkedIn', 'Heise, BSI, IT-Planungsrat', 'Handelsblatt, Gartner, Big 4'] },
+    { label: 'Karrierehorizont', values: ['Langfristig, risikoavers', 'Aufstiegsorientiert (Vorstand)', 'Pensionierung in ~4 Jahren', 'Politisch ambitioniert (StS)'] },
+  ];
+
+  let html = '<thead><tr><th></th>';
+  personas.forEach(p => {
+    html += `<th><span class="dot" style="background:${p.color}"></span>${p.name.split(' ')[0]}</th>`;
+  });
+  html += '</tr></thead><tbody>';
+
+  dims.forEach(d => {
+    html += `<tr><td>${d.label}</td>`;
+    personas.forEach((p, i) => {
+      if (d.key) {
+        html += `<td>${p[d.key]}</td>`;
+      } else {
+        html += `<td>${d.values[i]}</td>`;
+      }
+    });
+    html += '</tr>';
+  });
+  html += '</tbody>';
+
+  document.getElementById('comparison-table').innerHTML = html;
+}
+
+// ========== INIT ==========
+renderCards();
+renderComparison();
+</script>
+</body>
+</html>
